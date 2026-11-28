@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;font-family:Georgia,serif}
 #scene{position:relative;width:100%;height:100%;overflow:hidden}
-.note{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:28%;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;animation:var(--motion,float) var(--duration) ease-in-out infinite;animation-delay:var(--delay)}
+.note{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h,28%);transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;animation:var(--motion,float) var(--duration) ease-in-out infinite;animation-delay:var(--delay)}
 .note img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 5px 5px #0005)}
 .note:hover,.note:focus-visible{animation-play-state:paused;z-index:2}
 .note:hover img,.note:focus-visible img{filter:drop-shadow(0 0 7px #eac18588)}
@@ -43,3 +43,4 @@ small{display:block;color:#715b40;font-size:10px;margin-top:12px}
 @keyframes float-butterfly{0%,100%{transform:translate(-50%,-50%) rotate(-4deg)}
 50%{transform:translate(calc(-50% + 2px),calc(-50% - 8px)) rotate(4deg) scale(1.04)}
 }
+
