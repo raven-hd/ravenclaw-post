@@ -35,3 +35,39 @@ document.querySelector('#close').addEventListener('click',()=>letter.close());
 letter.addEventListener('click',e=>{
  if(e.target===letter){const r=letter.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)letter.close();}
 });
+
+
+// Local demonstration only: no network requests or stored messages.
+const compose = document.querySelector('#compose');
+const openCompose = document.querySelector('#compose-open');
+const form = document.querySelector('#compose-form');
+const spell = document.querySelector('#spell');
+const again = document.querySelector('#again');
+let spellTimer;
+const enabled = params.get('demo') === '1' && /^\d+$/.test(recipient || '');
+const demoNames = {'162':'Блейк Эллингтон'};
+document.querySelector('#recipient-label').textContent = demoNames[recipient] || 'Обитатель Башни №'+recipient;
+openCompose.hidden = !enabled;
+notes.forEach(([file,shape],i)=>{
+ const label=document.createElement('label'); label.className='shape-choice';
+ const radio=document.createElement('input');radio.type='radio';radio.name='shape';radio.value=file;radio.required=true;radio.checked=i===3;
+ const img=document.createElement('img');img.src='assets/origami/'+file;img.alt='';
+ const name=document.createElement('span');name.textContent=shape;
+ label.append(radio,img,name);document.querySelector('#shapes').append(label);
+});
+function resetSpell(){clearTimeout(spellTimer);spell.hidden=true;form.hidden=false;again.hidden=true;}
+openCompose.addEventListener('click',()=>{resetSpell();compose.showModal();});
+document.querySelector('#compose-close').addEventListener('click',()=>compose.close());
+compose.addEventListener('close',resetSpell);
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const msg=document.querySelector('#note-text');
+ if(!msg.value.trim()){msg.setCustomValidity('Напиши хотя бы несколько слов.');msg.reportValidity();return;}
+ const chosen=form.querySelector('input[name="shape"]:checked');if(!chosen)return;
+ form.hidden=true;spell.hidden=false;again.hidden=true;
+ document.querySelector('#spell-animal').src='assets/origami/'+chosen.value;
+ document.querySelector('#spell-status').textContent='Записка складывается...';
+ spellTimer=setTimeout(()=>{document.querySelector('#spell-status').textContent='Пробный полет завершен! Записка не отправлена.';again.hidden=false;},1700);
+});
+document.querySelector('#note-text').addEventListener('input',e=>e.target.setCustomValidity(''));
+again.addEventListener('click',()=>{form.reset();resetSpell();});
