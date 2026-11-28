@@ -1,12 +1,57 @@
 'use strict';
 const params=new URLSearchParams(location.search);
 const recipient=params.get('user');
-const notes=[
- ['n5.png','Заяц',21,79,25,'Пусть сегодня найдется время для маленьких радостей.'],
- ['n6.png','Птица',48,43,21,'Хорошего дня и вдохновения!'],
- ['n3.png','Лиса',65,65,31,'Пусть все задумки воплотятся в жизнь.'],
- ['n2.png','Журавлик',81,20,23,'Лови немного волшебства!'],
- ['n1.png','Бабочка',90,54,13,'Впереди еще много интересного.']
+const notes = [
+  {
+    file: "n5.png",
+    shape: "Заяц",
+    x: 20,
+    y: 73,
+    w: 21,
+    ratio: 1.5,
+    text: "Пусть сегодня найдется время для маленьких радостей.",
+    signature: "Анонимная птичка"
+  },
+  {
+    file: "n6.png",
+    shape: "Птица",
+    x: 41,
+    y: 37,
+    w: 16,
+    ratio: 1.7,
+    text: "Хорошего дня и вдохновения!",
+    signature: "Без подписи"
+  },
+  {
+    file: "n3.png",
+    shape: "Лиса",
+    x: 58,
+    y: 58,
+    w: 24,
+    ratio: 1.25,
+    text: "Пусть все задумки воплотятся в жизнь.",
+    signature: "Бумажная лиса"
+  },
+  {
+    file: "n2.png",
+    shape: "Журавлик",
+    x: 78,
+    y: 20,
+    w: 17,
+    ratio: 1.43,
+    text: "Лови немного волшебства!",
+    signature: "Без подписи"
+  },
+  {
+    file: "n1.png",
+    shape: "Бабочка",
+    x: 86,
+    y: 44,
+    w: 10,
+    ratio: 1,
+    text: "Улыбнись: впереди еще много интересного.",
+    signature: "Анонимная птичка"
+  }
 ];
 const scene=document.querySelector('#scene'),letter=document.querySelector('#letter');
 if(params.get('demo')==='1' && /^\d+$/.test(recipient||'')) notes.forEach(([file,shape,x,y,w,message],i)=>{
