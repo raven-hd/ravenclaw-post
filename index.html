@@ -4,26 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Пернатая почта</title>
-<script>if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("embed");</script>
-<link rel="stylesheet" href="css/post.css?v=2">
-<script src="js/post.js?v=1" defer></script>
+<script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embed');</script>
+<link rel="stylesheet" href="css/post.css?v=3">
+<script src="js/post.js?v=3" defer></script>
 </head>
 <body>
 <main class="post">
-<header><div class="eyebrow">БАШНЯ КОГТЕВРАНА · ПОЧТОВОЕ ОТДЕЛЕНИЕ</div><div class="ornament" aria-hidden="true">──── ✧ ────</div><h1>Пернатая почта</h1><p>Слова тоже умеют летать.</p></header>
-<div class="layout">
+<header><div class="eyebrow">МАГИЧЕСКАЯ КОРРЕСПОНДЕНЦИЯ</div><h1>Пернатая почта</h1><p>Слова тоже умеют летать.</p></header>
 <section class="desk" aria-label="Написать записку">
+<div class="embed-heading">Пернатая почта</div>
 <form id="post-form">
-<label for="recipient">Кому</label>
-<select id="recipient" required><option value="">Выбери получателя</option></select>
-<div class="paper"><label for="message">Послание</label><textarea id="message" required maxlength="500" rows="6" placeholder="Здесь может быть что-то важное..."></textarea><div id="count" class="count">0 / 500</div><label for="signature">Подпись (необязательно)</label><input id="signature" maxlength="60" placeholder="Без подписи"></div>
-<fieldset><legend>Какую форму примет послание?</legend><div id="shapes" class="shapes"></div></fieldset>
-<button class="cast" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 20L17 7M14 4v4M12 6h4M20 2v4M18 4h4M20 13v4M18 15h4"/></svg>Заколдовать записку</button>
+<div class="paper">
+<div class="address"><label for="recipient">Кому:</label><select id="recipient" required><option value="">Выбрать получателя</option></select></div>
+<textarea id="message" aria-label="Послание" required maxlength="500" rows="4" placeholder="Здесь может быть что-то важное..."></textarea>
+<div class="signature-row"><input id="signature" aria-label="Подпись (необязательно)" maxlength="60" placeholder="Подпись (необязательно)"><span id="count" class="count">0 / 500</span></div>
+</div>
+<div class="magic">
+<div class="carousel" role="group" aria-label="Выбор формы записки">
+<button id="prev" class="arrow" type="button" aria-label="Предыдущая фигурка">‹</button>
+<img id="animal" src="assets/origami/menu-crane.png" alt="Журавлик">
+<button id="next" class="arrow" type="button" aria-label="Следующая фигурка">›</button>
+</div>
+<div id="dots" class="dots" aria-label="Фигурки"></div>
+<button class="cast" type="submit" aria-label="Заколдовать записку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 20L17 7M14 4v4M12 6h4M20 2v4M18 4h4M20 13v4M18 15h4"/></svg><span id="incantation">Grus Volans!</span></button>
+</div>
 <p class="demo">Демонстрационный режим · записки не отправляются и не сохраняются</p>
 </form>
 <div id="spell" hidden><div class="flight"><div class="fold-paper"></div><img id="flying" alt=""><span class="stars" aria-hidden="true">✦　✧　✦</span></div><p id="status" role="status" aria-live="polite"></p><button class="cast" id="again" type="button" hidden>Написать еще</button></div>
 </section>
-<aside><div class="showcase" aria-hidden="true"><img src="assets/origami/n6-v4.png" alt=""><img src="assets/origami/n2.png" alt=""><img src="assets/origami/n3.png" alt=""></div><div class="ornament" aria-hidden="true">✧</div><h2>Письма, у которых есть крылья</h2><p>Выбери обитателя Башни, напиши несколько слов и придай своему посланию бумажную форму.</p><p>Подпись можно оставить пустой. Указанное имя не подтверждается форумом.</p><p class="notice">В рабочей версии записки будут появляться в профиле только после согласия получателя и проверки модератором. Не указывай личные контактные данные.</p></aside>
-</div>
 </main>
-</body></html>
+</body>
+</html>
