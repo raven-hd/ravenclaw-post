@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Пернатая почта</title>
 <script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embed');</script>
-<link rel="stylesheet" href="css/post.css?v=3">
-<script src="js/post.js?v=3" defer></script>
+<link rel="stylesheet" href="css/post-v4.css">
+<script src="js/post-v4.js" defer></script>
 </head>
 <body>
 <main class="post">
 <header><div class="eyebrow">МАГИЧЕСКАЯ КОРРЕСПОНДЕНЦИЯ</div><h1>Пернатая почта</h1><p>Слова тоже умеют летать.</p></header>
 <section class="desk" aria-label="Написать записку">
 <div class="embed-heading">Пернатая почта</div>
-<form id="post-form">
+<form id="post-form" onsubmit="return false">
 <div class="paper">
 <div class="address"><label for="recipient">Кому:</label><select id="recipient" required><option value="">Выбрать получателя</option></select></div>
 <textarea id="message" aria-label="Послание" required maxlength="500" rows="4" placeholder="Здесь может быть что-то важное..."></textarea>
