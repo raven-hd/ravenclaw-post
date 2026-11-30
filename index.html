@@ -6,8 +6,8 @@
 <title>Twitter v. Rave</title>
 <script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embed');</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<link rel="stylesheet" href="css/post-v7.css">
-<script src="js/post-v7.js" defer></script>
+<link rel="stylesheet" href="css/post-v7.css?v=2">
+<script src="js/post-v7.js?v=2" defer></script>
 </head>
 <body>
 <main class="post">
@@ -17,7 +17,7 @@
 <div class="ritual-stage" id="ritual-stage">
 <form id="post-form" onsubmit="return false">
 <div class="paper">
-<svg class="crease-map" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 0L50 50L100 0 M0 100L50 50L100 100 M50 0V100 M0 50H100"/></svg>
+<svg class="crease-map" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 0L37 42L100 14 M0 81L37 42L68 100 M18 0L37 42L78 62L100 100 M0 29L37 42L64 0"/><path pathLength="1" d="M37 42L55 67L100 49 M0 58L26 56L55 67L79 100 M78 62L91 0 M18 0L26 56L0 100"/><path pathLength="1" d="M0 12L15 17L37 42 M55 67L42 100 M78 62L100 74 M64 0L72 25L91 0 M26 56L12 100 M55 67L78 62"/></svg>
 <div class="address"><label for="recipient">Кому:</label><select id="recipient" required><option value="">Выбрать получателя</option></select></div>
 <textarea id="message" aria-label="Послание" required maxlength="500" rows="4" placeholder="Здесь может быть что-то важное..."></textarea>
 <div class="signature-row"><input id="signature" aria-label="Подпись (необязательно)" maxlength="60" placeholder="Подпись (необязательно)"><span id="count" class="count">0 / 500</span></div>
