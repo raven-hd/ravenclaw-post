@@ -4,8 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Twitter v. Rave</title>
-    <link rel="stylesheet" href="css/widget-v6.css">
+    <link rel="stylesheet" href="css/widget-v7.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/ritual.css?v=1">
 </head>
 <body>
     <main id="scene" aria-label="Бумажные записки"><button id="compose-open" type="button" title="Отправить записку" aria-label="Отправить записку" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 4l18 7-18 9 4-9-4-7zM7 11h14"/></svg></button></main>
@@ -20,8 +21,9 @@
         <button id="compose-close" class="compose-close" type="button" aria-label="Закрыть">×</button>
         <div class="compose-eyebrow">Отправить записку-оригами</div>
         <h2 id="compose-title">Twitter <span class="brand-version">v. Rave</span></h2>
-        <form id="compose-form">
-            <div class="paper-input">
+        <div class="ritual-stage" id="ritual-stage">
+        <form id="compose-form" onsubmit="return false">
+            <div class="paper-input paper">
                 <div class="recipient">Кому: <strong id="recipient-label"></strong></div>
                 <textarea id="note-text" aria-label="Послание" required maxlength="500" rows="3" placeholder="Здесь может быть что-то важное..."></textarea>
                 <div class="signature-row"><input id="note-sign" aria-label="Подпись (необязательно)" maxlength="60" placeholder="Подпись (необязательно)"><span id="note-count">0 / 500</span></div>
@@ -37,8 +39,9 @@
                 <button id="cast" type="submit"><i class="fa-solid fa-wand-sparkles" aria-hidden="true"></i>Отправить записку</button>
             </div>
         </form>
-        <div id="spell" hidden><div class="spell-paper"></div><img id="spell-animal" alt=""><span class="sparkles" aria-hidden="true">✦ ✧ ✦</span><p id="spell-status" role="status">Записка складывается...</p><button id="again" type="button" hidden>Написать еще</button></div>
+        </div>
     </dialog>
-    <script src="js/widget-v6.js" defer></script>
+    <script src="js/ritual.js?v=1" defer></script>
+    <script src="js/widget-v7.js" defer></script>
 </body>
 </html>
