@@ -60,3 +60,18 @@ html.embed,html.embed body{height:100%;margin:0;background:transparent!important
   .embed .magic .carousel{position:relative;top:-4px;}
   .embed .magic .cast{position:relative;top:2px;}
 }
+.embed .magic {
+    gap: 10px;
+}
+
+.embed .magic .carousel {
+    position: relative;
+    top: 0;
+}
+
+.embed .magic .cast {
+    position: relative;
+    top: 0;
+    max-width: 100%;
+    font-size: clamp(9px, 1.5vw, 12px);
+}
