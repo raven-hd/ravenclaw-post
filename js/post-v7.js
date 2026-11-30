@@ -20,6 +20,32 @@ function count(){$('count').textContent=message.value.length+' / 500';message.se
 message.addEventListener('input',count);
 const stage=$('ritual-stage'), spell=$('spell'), result=$('ritual-result');
 let busy=false;
+
+let foldFrame=0;
+function resetFacets(){cancelAnimationFrame(foldFrame);document.querySelectorAll('.fold-flap').forEach(g=>{g.removeAttribute('transform');g.querySelector('.fold-shade').setAttribute('opacity','0');});}
+function animateFacets(width,height){
+ resetFacets();
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const start=performance.now(), sx=width/100, sy=height/100;
+ const flaps=[...document.querySelectorAll('.fold-flap')];
+ function frame(now){
+  const elapsed=now-start;
+  flaps.forEach((g,i)=>{
+   const {ax,ay,bx,by}=g.dataset;
+   const dx=(bx-ax)*sx,dy=(by-ay)*sy,len=Math.hypot(dx,dy)||1;
+   const nx=-dy/len,ny=dx/len;
+   const t=Math.max(0,Math.min(1,(elapsed-490-i*65)/230));
+   const k=Math.cos(Math.PI*(t*t*(3-2*t)))-1;
+   const a=1+k*nx*nx,d=1+k*ny*ny,b=k*nx*ny*sx/sy,c=k*nx*ny*sy/sx;
+   const e=+ax-a*ax-c*ay,f=+ay-b*ax-d*ay;
+   g.setAttribute('transform',`matrix(${a} ${b} ${c} ${d} ${e} ${f})`);
+   g.querySelector('.fold-shade').setAttribute('opacity',String(.18*t+.15*Math.sin(Math.PI*t)));
+  });
+  if(elapsed<1120)foldFrame=requestAnimationFrame(frame);
+ }
+ foldFrame=requestAnimationFrame(frame);
+}
+
 const controls=()=>Array.from(form.querySelectorAll('button,input,textarea,select'));
 function finish(){
  stage.classList.add('is-finished');
@@ -48,12 +74,12 @@ form.addEventListener('submit',event=>{
   s.className='ritual-spark';s.textContent=i%3===0?'✦':'·';s.style.setProperty('--sx',Math.cos(a)*r+'px');s.style.setProperty('--sy',Math.sin(a)*r+'px');sparks.append(s);
  }
  controls().forEach(el=>el.disabled=true);
- result.hidden=true;spell.hidden=false;stage.classList.add('is-casting');
+ result.hidden=true;spell.hidden=false;stage.classList.add('is-casting');animateFacets(paper.width,paper.height);
  $('status').textContent='Записка складывается...';
  clearTimeout(timer);timer=setTimeout(finish,matchMedia('(prefers-reduced-motion: reduce)').matches?80:2500);
 });
 $('again').addEventListener('click',()=>{
- clearTimeout(timer);spell.hidden=true;result.hidden=true;stage.classList.remove('is-casting','is-finished');
+ clearTimeout(timer);resetFacets();spell.hidden=true;result.hidden=true;stage.classList.remove('is-casting','is-finished');
  controls().forEach(el=>el.disabled=false);form.reset();if(recipients.some(p=>p.id===requested))recipient.value=requested;choose(3);count();busy=false;$('status').textContent='';recipient.focus();
 });
 // Load the existing flight illustrations ahead of the first ritual.
