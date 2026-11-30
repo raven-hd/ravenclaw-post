@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chirpy — Пернатая почта</title>
+<title>Twitter · Ravenclaw Edition</title>
 <script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embed');</script>
-<link rel="stylesheet" href="css/post-v4.css?v=5">
-<script src="js/post-v4.js" defer></script>
+<link rel="stylesheet" href="css/post-v5.css">
+<script src="js/post-v5.js" defer></script>
 </head>
 <body>
 <main class="post">
-<header><div class="eyebrow">МАГИЧЕСКАЯ КОРРЕСПОНДЕНЦИЯ</div><h1>Chirpy</h1><p>Слова тоже умеют летать.</p></header>
+<header><div class="eyebrow">МАГИЧЕСКАЯ КОРРЕСПОНДЕНЦИЯ</div><h1>Twitter · Ravenclaw Edition</h1><p>Слова тоже умеют летать.</p></header>
 <section class="desk" aria-label="Написать записку">
-<div class="embed-heading"><div class="board-eyebrow">Отправить записку-оригами</div><div class="board-title">Chirpy</div></div>
+<div class="embed-heading"><div class="board-eyebrow">Отправить записку-оригами</div><div class="board-title">Twitter · Ravenclaw Edition</div></div>
 <form id="post-form" onsubmit="return false">
 <div class="paper">
 <div class="address"><label for="recipient">Кому:</label><select id="recipient" required><option value="">Выбрать получателя</option></select></div>
@@ -22,13 +22,18 @@
 <div class="magic">
 <div class="carousel" role="group" aria-label="Выбор формы записки">
 <button id="prev" class="arrow" type="button" aria-label="Предыдущая фигурка">‹</button>
+<div class="animal-seal">
 <img id="animal" src="assets/origami/menu-crane.png" alt="Журавлик">
+<svg class="spell-ring" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+<defs><path id="spell-circle" d="M80 80 m-65 0 a65 65 0 1 1 130 0 a65 65 0 1 1 -130 0"/></defs>
+<text><textPath id="incantation" href="#spell-circle" textLength="405" lengthAdjust="spacing">✦ GRUS VOLANS ✦ GRUS VOLANS </textPath></text>
+</svg></div>
 <button id="next" class="arrow" type="button" aria-label="Следующая фигурка">›</button>
 </div>
 <div id="dots" class="dots" aria-label="Фигурки"></div>
-<button class="cast" type="submit" aria-label="Заколдовать записку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 20L17 7M14 4v4M12 6h4M20 2v4M18 4h4M20 13v4M18 15h4"/></svg><span id="incantation">Grus Volans!</span></button>
+<button class="cast" type="submit" aria-label="Отправить записку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 20L17 7M14 4v4M12 6h4M20 2v4M18 4h4M20 13v4M18 15h4"/></svg><span>Отправить записку</span></button>
 </div>
-<p class="demo" title="Демонстрационный режим: записки не отправляются и не сохраняются">Тут колдует Блейк, ожидайте анонса</p>
+
 </form>
 <div id="spell" hidden><div class="flight"><div class="fold-paper"></div><img id="flying" alt=""><span class="stars" aria-hidden="true">✦　✧　✦</span></div><p id="status" role="status" aria-live="polite"></p><button class="cast" id="again" type="button" hidden>Написать еще</button></div>
 </section>
