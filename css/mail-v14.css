@@ -1,0 +1,29 @@
+#mail-menu{position:absolute;right:2%;bottom:calc(2% + 43px);z-index:8;width:min(220px,96%);padding:10px 0 5px;background:#152539;border:1px solid #82776599;border-radius:2px;box-shadow:0 6px 16px #0004;color:#ebcea7;font:13px/1.4 system-ui,sans-serif}
+.mail-menu-title{padding:0 12px 5px;color:#b18c5a;font-size:12px}
+#mail-menu button{display:flex;width:100%;align-items:center;gap:12px;text-align:left;padding:10px 12px;color:inherit;background:none;border:0;cursor:pointer;font:inherit}
+#mail-menu button:hover,#mail-menu button:focus-visible{background:#b18c5a19}#mail-menu button:disabled{opacity:.5;cursor:default}
+#mail-menu i.fa-solid{width:18px;text-align:center}.note.unread img{filter:drop-shadow(0 0 3px #ffe4a855) drop-shadow(0 0 6px #d9b67733)}
+#archive{width:min(96%,620px);max-height:96%;padding:14px 18px 18px;background:#152539;color:#ebcea7;border:1px solid #b18c5a55;border-radius:6px;overflow:auto;font:12px/1.45 system-ui,sans-serif;scrollbar-width:thin;scrollbar-color:#b18c5a #152539}
+#archive h2{text-align:left;margin:0 24px 12px 0;font:18px/1.3 Romul,Georgia,serif;letter-spacing:0}
+#archive-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:8px}.archive-note{background:none;border:1px solid #b18c5a33;border-radius:3px;padding:5px;color:#ebcea7;cursor:pointer;font:10px system-ui,sans-serif;display:grid;justify-items:center;gap:3px}.archive-note img{width:100%;height:65px;object-fit:contain}.archive-note:hover,.archive-note:focus-visible{border-color:#b18c5a}.archive-note.unread img{filter:drop-shadow(0 0 5px #ebcea788)}#archive-more{display:block;margin:10px auto 0;background:none;color:#ebcea7;border:1px solid #b18c5a66;padding:6px 12px;cursor:pointer}#archive-status:empty{display:none}
+#scene-status{position:absolute;left:2%;bottom:2%;max-width:70%;color:#ebcea7;font:11px system-ui,sans-serif;background:#152539dd;padding:4px;z-index:4;margin:0}#send-error{font:12px system-ui,sans-serif;color:#ebcea7;margin:6px 0}
+
+/* Archive refinements */
+#archive{max-height:90%;overflow:auto;overscroll-behavior:contain;}
+#archive h2{font-size:15px;}
+#archive-close{display:grid;place-items:center;width:26px;height:26px;padding:0;top:7px;right:9px;}
+#archive-close svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;}
+#archive-close:hover{background:#b18c5a19;}
+.archive-note span{font-size:9px;color:#b8a489;}
+.archive-note.unread{border-color:#b18c5a99;box-shadow:inset 0 0 8px #b18c5a16;}
+
+/* Archive cards */
+#archive::-webkit-scrollbar{width:7px}
+#archive::-webkit-scrollbar-track{background:#152539}
+#archive::-webkit-scrollbar-thumb{background:#b18c5a;border-radius:6px;border:1px solid #152539}
+.archive-note{position:relative;min-width:0;padding-top:16px;grid-template-columns:minmax(0,1fr)}
+.archive-note.unread img{filter:none}
+.archive-note.unread{box-shadow:none;border-color:#b18c5a99}
+.archive-note.unread::after{content:'NEW';position:absolute;right:5px;top:3px;color:#b18c5a;font:8px/1.1 system-ui,sans-serif;letter-spacing:.06em;pointer-events:none}
+.archive-note .archive-signature{display:block;width:100%;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#ebcea7;font-size:10px}
+.archive-note .archive-signature.anonymous{color:#a99c8b;font-style:italic}
