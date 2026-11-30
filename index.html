@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="css/ritual-v10.css">
 <script src="js/ritual-v11.js" defer></script>
 <script src="js/rave-api.js" defer></script>
-<script src="js/post-v11.js" defer></script>
+<link rel="stylesheet" href="css/recipient-v13.css">
+<script src="js/post-v13.js" defer></script>
 </head>
 <body>
 <main class="post">
@@ -21,7 +22,7 @@
 <form id="post-form" onsubmit="return false">
 <div class="paper">
 
-<div class="address"><label for="recipient">Кому:</label><select id="recipient" required><option value="">Выбрать получателя</option></select></div>
+<div class="address"><label for="recipient">Кому:</label><div class="recipient-picker"><input id="recipient" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="recipient-options" autocomplete="off" placeholder="Выбрать получателя" required disabled><button id="recipient-toggle" type="button" aria-label="Показать получателей" tabindex="-1" disabled><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div id="recipient-options" role="listbox" aria-label="Получатели" hidden></div></div></div>
 <textarea id="message" aria-label="Послание" required maxlength="500" rows="4" placeholder="Здесь может быть что-то важное..."></textarea>
 <div class="signature-row"><input id="signature" aria-label="Подпись (необязательно)" maxlength="60" placeholder="Подпись (необязательно)"><span id="count" class="count">0 / 500</span></div>
 </div>
