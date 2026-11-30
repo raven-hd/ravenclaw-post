@@ -1,14 +1,3 @@
-# Twitter v. Rave
+# Twitter v. Rave — v11
 
-Статическая демонстрационная версия когтевранских записок-оригами.
-
-- `index.html` — форма на доске (`?embed=1&user=162`).
-- `widget.html` — профиль (`?user=162&demo=1`).
-- `css/ritual.css`, `js/ritual.js` — общая анимация.
-- `assets/` — все изображения оригами и фактура бумаги.
-
-Отправка тестовая: записки не сохраняются и не передаются. Supabase и реальная авторизация не подключены.
-
-Для обновления распакуйте архив и загрузите его содержимое в корень существующего репозитория, сохранив структуру папок. Старые файлы версий можно оставить; действующие страницы используют только файлы, входящие в архив. BB-коды и CSS форума не требуют изменений.
-
-Romul и Font Awesome загружаются с внешних адресов, как прежде.
+Preview by default. Demo data are held only in memory and reset on reload. No real notes are exposed by this release. `widget.html?user=162&viewer=162&demo=1&test=rabbits` previews six incoming rabbits, five visible, read rotation and archive. Use `viewer=134` for visitor preview. `index.html?embed=1&viewer=162&demo=1` previews board. The actual RPC client is selected only by `live=1` without `demo=1`; existing database permissions remain closed. Do not grant public RPC access to real forum notes without a trusted membership mechanism. Forum IDs are UI context, not authentication. No secret keys or localStorage. Existing v10 fold CSS and geometry preserved, with separate delivery result text. No changes to Fruitkog.
