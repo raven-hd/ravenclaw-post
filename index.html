@@ -6,8 +6,10 @@
 <title>Twitter v. Rave</title>
 <script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embed');</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<link rel="stylesheet" href="css/post-v7.css?v=72?v=2">
-<script src="js/post-v7.js?v=72?v=2" defer></script>
+<link rel="stylesheet" href="css/post-v8.css">
+<link rel="stylesheet" href="css/ritual.css?v=1">
+<script src="js/ritual.js?v=1" defer></script>
+<script src="js/post-v8.js" defer></script>
 </head>
 <body>
 <main class="post">
@@ -17,16 +19,7 @@
 <div class="ritual-stage" id="ritual-stage">
 <form id="post-form" onsubmit="return false">
 <div class="paper">
-<svg class="crease-map" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 0L37 42L100 14 M0 81L37 42L68 100 M18 0L37 42L78 62L100 100 M0 29L37 42L64 0"/><path pathLength="1" d="M37 42L55 67L100 49 M0 58L26 56L55 67L79 100 M78 62L91 0 M18 0L26 56L0 100"/><path pathLength="1" d="M0 12L15 17L37 42 M55 67L42 100 M78 62L100 74 M64 0L72 25L91 0 M26 56L12 100 M55 67L78 62"/></svg>
-<svg class="fold-facets" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-<defs><clipPath id="fold-outline"><polygon points="0,1 23,0 49,1 74,0 99.5,1 100,44 99,75 100,98 74,99 48,98 24,100 0,98 .5,49"/></clipPath><linearGradient id="fold-face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eddfc5"/><stop offset="1" stop-color="#dfc8a4"/></linearGradient></defs>
-<g class="fold-pack">
-<polygon class="fold-core" points="0,32 32,0 72,0 100,28 100,68 68,100 30,100 0,70" fill="url(#fold-face)" clip-path="url(#fold-outline)"/>
-<g class="fold-flap" data-ax="32" data-ay="0" data-bx="0" data-by="32"><polygon points="0,0 32,0 0,32" fill="url(#fold-face)" clip-path="url(#fold-outline)"/><polygon class="fold-shade" points="0,0 32,0 0,32" fill="#a17b4e" opacity="0" clip-path="url(#fold-outline)"/></g>
-<g class="fold-flap" data-ax="72" data-ay="0" data-bx="100" data-by="28"><polygon points="72,0 100,0 100,28" fill="url(#fold-face)" clip-path="url(#fold-outline)"/><polygon class="fold-shade" points="72,0 100,0 100,28" fill="#a17b4e" opacity="0" clip-path="url(#fold-outline)"/></g>
-<g class="fold-flap" data-ax="100" data-ay="68" data-bx="68" data-by="100"><polygon points="100,68 100,100 68,100" fill="url(#fold-face)" clip-path="url(#fold-outline)"/><polygon class="fold-shade" points="100,68 100,100 68,100" fill="#a17b4e" opacity="0" clip-path="url(#fold-outline)"/></g>
-<g class="fold-flap" data-ax="0" data-ay="70" data-bx="30" data-by="100"><polygon points="0,70 30,100 0,100" fill="url(#fold-face)" clip-path="url(#fold-outline)"/><polygon class="fold-shade" points="0,70 30,100 0,100" fill="#a17b4e" opacity="0" clip-path="url(#fold-outline)"/></g>
-</g></svg>
+
 <div class="address"><label for="recipient">Кому:</label><select id="recipient" required><option value="">Выбрать получателя</option></select></div>
 <textarea id="message" aria-label="Послание" required maxlength="500" rows="4" placeholder="Здесь может быть что-то важное..."></textarea>
 <div class="signature-row"><input id="signature" aria-label="Подпись (необязательно)" maxlength="60" placeholder="Подпись (необязательно)"><span id="count" class="count">0 / 500</span></div>
@@ -47,16 +40,7 @@
 </div>
 
 </form>
-<div id="spell" hidden>
-<div class="ritual-origin" aria-hidden="true">
-<div class="ritual-flash"></div>
-<svg class="ritual-halo" viewBox="0 0 160 160"><defs><path id="ritual-circle" d="M80 80 m-69 0 a69 69 0 1 1 138 0 a69 69 0 1 1 -138 0"/></defs><circle cx="80" cy="80" r="58"/><text text-anchor="middle"><textPath id="ritual-word-top" href="#ritual-circle" startOffset="25%" textLength="174" lengthAdjust="spacing"></textPath><textPath id="ritual-word-bottom" href="#ritual-circle" startOffset="75%" textLength="174" lengthAdjust="spacing"></textPath></text><text x="11" y="80" text-anchor="middle">✦</text><text x="149" y="80" text-anchor="middle">✦</text></svg>
-<div class="ritual-creature"><img id="flying" alt=""></div>
-<div id="ritual-sparks"></div>
-</div>
-<div class="ritual-result" id="ritual-result" hidden><p>Пробный полет завершен</p><small>Записка не отправлена и не сохранена.</small><button class="cast" id="again" type="button">Написать еще</button></div>
-</div>
-<span id="status" role="status" aria-live="polite" class="ritual-sr"></span>
+
 </div>
 </section>
 </main>
