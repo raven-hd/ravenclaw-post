@@ -3,8 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Пернатая почта</title>
-    <link rel="stylesheet" href="css/widget.css?v=5">
+    <title>Twitter v. Rave</title>
+    <link rel="stylesheet" href="css/widget-v6.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
     <main id="scene" aria-label="Бумажные записки"><button id="compose-open" type="button" title="Отправить записку" aria-label="Отправить записку" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 4l18 7-18 9 4-9-4-7zM7 11h14"/></svg></button></main>
@@ -17,22 +18,27 @@
     </dialog>
     <dialog id="compose" aria-labelledby="compose-title">
         <button id="compose-close" class="compose-close" type="button" aria-label="Закрыть">×</button>
-        <h2 id="compose-title">Пернатая почта</h2>
-        <p class="motto">Слова тоже умеют летать.</p>
+        <div class="compose-eyebrow">Отправить записку-оригами</div>
+        <h2 id="compose-title">Twitter <span class="brand-version">v. Rave</span></h2>
         <form id="compose-form">
-            <div class="recipient">Кому: <strong id="recipient-label"></strong></div>
             <div class="paper-input">
-                <label for="note-text">Послание</label>
-                <textarea id="note-text" required maxlength="500" rows="3" placeholder="Здесь может быть что-то важное..."></textarea>
-                <label for="note-sign">Подпись (необязательно)</label>
-                <input id="note-sign" maxlength="60" placeholder="Без подписи">
+                <div class="recipient">Кому: <strong id="recipient-label"></strong></div>
+                <textarea id="note-text" aria-label="Послание" required maxlength="500" rows="3" placeholder="Здесь может быть что-то важное..."></textarea>
+                <div class="signature-row"><input id="note-sign" aria-label="Подпись (необязательно)" maxlength="60" placeholder="Подпись (необязательно)"><span id="note-count">0 / 500</span></div>
             </div>
-            <fieldset><legend>Какую форму примет послание?</legend><div id="shapes"></div></fieldset>
-            <button id="cast" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 20L17 7M14 4v4M12 6h4M20 2v4M18 4h4M20 13v4M18 15h4"/></svg>Заколдовать записку</button>
-            <p class="demo-label">Пробная отправка · данные не сохраняются</p>
+            <div class="magic">
+                <div class="carousel" role="group" aria-label="Выбор формы записки">
+                    <button id="shape-prev" type="button" class="arrow" aria-label="Предыдущая фигурка">‹</button>
+                    <div class="animal-seal"><img id="shape-image" src="assets/origami/menu-crane.png" alt="Журавлик">
+                        <svg class="spell-ring" viewBox="0 0 160 160" aria-hidden="true" focusable="false"><defs><path id="profile-circle" d="M80 80 m-69 0 a69 69 0 1 1 138 0 a69 69 0 1 1 -138 0"/></defs><text text-anchor="middle"><textPath id="shape-spell-top" href="#profile-circle" startOffset="25%" textLength="174" lengthAdjust="spacing">GRUS VOLANS</textPath><textPath id="shape-spell-bottom" href="#profile-circle" startOffset="75%" textLength="174" lengthAdjust="spacing">GRUS VOLANS</textPath></text><text class="ring-star" x="11" y="80">✦</text><text class="ring-star" x="149" y="80">✦</text></svg>
+                    </div>
+                    <button id="shape-next" type="button" class="arrow" aria-label="Следующая фигурка">›</button>
+                </div>
+                <button id="cast" type="submit"><i class="fa-solid fa-wand-sparkles" aria-hidden="true"></i>Отправить записку</button>
+            </div>
         </form>
         <div id="spell" hidden><div class="spell-paper"></div><img id="spell-animal" alt=""><span class="sparkles" aria-hidden="true">✦ ✧ ✦</span><p id="spell-status" role="status">Записка складывается...</p><button id="again" type="button" hidden>Написать еще</button></div>
     </dialog>
-    <script src="js/widget.js?v=5" defer></script>
+    <script src="js/widget-v6.js" defer></script>
 </body>
 </html>
