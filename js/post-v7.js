@@ -41,7 +41,7 @@ form.addEventListener('submit',event=>{
  for(const [key,value] of Object.entries({'origin-x':x,'origin-y':y,'creature-size':size,'halo-size':halo,'flight-x':Math.max(40,box.width-x+size*.2),'flight-y':-Math.max(25,y*.85)}))stage.style.setProperty('--'+key,value+'px');
  const words=shape.spell.replace(/!$/, '').toUpperCase();
  $('ritual-word-top').textContent=words;$('ritual-word-bottom').textContent=words;
- $('flying').src='assets/origami/'+shape.flight;
+ $('flying').src='assets/origami/'+shape.menu;
  const sparks=$('ritual-sparks');sparks.replaceChildren();
  for(let i=0;i<10;i++){
   const s=document.createElement('span'), a=i*Math.PI*2/10, r=halo*(.32+(i%3)*.07);
@@ -57,4 +57,4 @@ $('again').addEventListener('click',()=>{
  controls().forEach(el=>el.disabled=false);form.reset();if(recipients.some(p=>p.id===requested))recipient.value=requested;choose(3);count();busy=false;$('status').textContent='';recipient.focus();
 });
 // Load the existing flight illustrations ahead of the first ritual.
-for(const shape of shapes){const image=new Image();image.src='assets/origami/'+shape.flight;}
+for(const shape of shapes){const image=new Image();image.src='assets/origami/'+shape.menu;}
