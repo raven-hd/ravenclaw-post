@@ -75,7 +75,9 @@ html.embed,html.embed body{height:100%;margin:0;background:transparent!important
 .ritual-stage.is-casting .paper .crease-map{animation:ritual-creases 1.1s ease forwards;}
 .crease-map{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;}
 .is-casting .crease-map{display:block;}
-.crease-map path{fill:none;stroke:#9b6d38;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 2px #fff0b0);animation:ritual-draw .55s .28s ease forwards;}
+.crease-map path{fill:none;stroke:#886b49;stroke-width:.55;stroke-opacity:.55;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:ritual-draw .42s .19s ease-out forwards;}
+.crease-map path:nth-child(2){stroke-width:.42;stroke-opacity:.42;animation-delay:.27s;}
+.crease-map path:nth-child(3){stroke-width:.35;stroke-opacity:.34;animation-delay:.36s;}
 .ritual-origin{position:absolute;left:var(--origin-x,50%);top:var(--origin-y,50%);width:0;height:0;}
 .ritual-creature{position:absolute;width:var(--creature-size,108px);height:var(--creature-size,108px);left:0;top:0;transform:translate(-50%,-50%);opacity:0;animation:ritual-flight 2.45s ease-in-out forwards;}
 .ritual-creature img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 9px #eac18555);}
