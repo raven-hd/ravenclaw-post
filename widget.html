@@ -4,18 +4,22 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Twitter v. Rave</title>
-    <link rel="stylesheet" href="css/widget-v7.css">
+    <link rel="stylesheet" href="css/widget-v7.css?v=8">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link rel="stylesheet" href="css/ritual.css?v=1">
+    <link rel="stylesheet" href="css/ritual.css?v=8">
 </head>
 <body>
     <main id="scene" aria-label="Бумажные записки"><button id="compose-open" type="button" title="Отправить записку" aria-label="Отправить записку" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 4l18 7-18 9 4-9-4-7zM7 11h14"/></svg></button></main>
-    <dialog id="letter" aria-labelledby="title">
-        <button id="close" type="button" aria-label="Закрыть">×</button>
-        <h2 id="title">Пернатая почта</h2>
-        <p id="message"></p>
-        <footer id="signature"></footer>
-        <small>Демонстрационная записка</small>
+    <dialog id="letter" aria-label="Полученная записка">
+        <article class="letter-sheet">
+            <svg class="letter-creases" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path d="M0 19L29 37L43 52L77 100 M18 0L29 37L68 0 M100 12L71 32L43 52L0 83 M100 77L71 62L43 52 M43 52L25 100 M71 32L71 62L91 100"/>
+                <path class="crease-light" d="M0 19L29 37L43 52L77 100 M18 0L29 37L68 0 M100 12L71 32L43 52L0 83 M100 77L71 62L43 52 M43 52L25 100 M71 32L71 62L91 100"/>
+            </svg>
+            <button id="close" type="button" aria-label="Закрыть записку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7L17 17M17 7L7 17"/></svg></button>
+            <p id="message"></p>
+            <footer id="signature" hidden></footer>
+        </article>
     </dialog>
     <dialog id="compose" aria-labelledby="compose-title">
         <button id="compose-close" class="compose-close" type="button" aria-label="Закрыть">×</button>
@@ -41,7 +45,7 @@
         </form>
         </div>
     </dialog>
-    <script src="js/ritual.js?v=1" defer></script>
-    <script src="js/widget-v7.js" defer></script>
+    <script src="js/ritual.js?v=8" defer></script>
+    <script src="js/widget-v7.js?v=8" defer></script>
 </body>
 </html>

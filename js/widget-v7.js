@@ -25,7 +25,10 @@ if (params.get('demo') === '1' && /^\d+$/.test(recipient || '')) {
   button.append(img);
   button.addEventListener('click',()=>{
    document.querySelector('#message').textContent = message;
-   document.querySelector('#signature').textContent = 'Без подписи · Тест';
+   const signature = document.querySelector('#signature');
+   const sign = (notes[i][6] || '').trim();
+   signature.textContent = sign;
+   signature.hidden = !sign;
    letter.showModal();
   });
   scene.append(button);
