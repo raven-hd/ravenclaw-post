@@ -9,10 +9,11 @@
 <link rel="stylesheet" href="css/post-v8.css">
 <link rel="stylesheet" href="css/ritual-v10.css">
 <script src="js/ritual-v11.js" defer></script>
-<script src="js/rave-api.js" defer></script>
+<script src="js/rave-api-v16.js" defer></script>
 <link rel="stylesheet" href="css/recipient-v13.css">
 <link rel="stylesheet" href="css/guest-v15.css">
 <script src="js/post-v15.js" defer></script>
+<link rel="stylesheet" href="css/errors-v16.css">
 </head>
 <body>
 <main class="post">
@@ -41,9 +42,10 @@
 <div id="dots" class="dots" aria-label="Фигурки"></div>
 <button class="cast" type="submit" disabled aria-label="Отправить записку"><i class="fa-solid fa-wand-sparkles" aria-hidden="true"></i><span>Отправить записку</span></button>
 <p id="guest-hint" class="guest-hint" hidden><a href="https://rave.dhog.org/ucp.php?mode=login&amp;redirect=index.php" target="_top">Назовите Ворону свое имя</a>, чтобы отправить записку.</p>
+<p id="send-error" role="status" hidden></p>
 </div>
 
-</form><p id="send-error" role="status" hidden></p>
+</form>
 
 </div>
 </section>

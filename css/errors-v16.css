@@ -1,0 +1,5 @@
+#send-error{margin:0;max-width:100%;font:400 10px/1.5 system-ui,sans-serif;color:#a99b88;text-align:center;overflow-wrap:anywhere;}
+html.embed,html.embed body{scrollbar-width:thin;scrollbar-color:#b18c5a #152539;}
+html.embed::-webkit-scrollbar,html.embed body::-webkit-scrollbar{width:7px;}
+html.embed::-webkit-scrollbar-track,html.embed body::-webkit-scrollbar-track{background:#152539;}
+html.embed::-webkit-scrollbar-thumb,html.embed body::-webkit-scrollbar-thumb{background:#b18c5a;border-radius:6px;border:1px solid #152539;}
