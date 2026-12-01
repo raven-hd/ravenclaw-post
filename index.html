@@ -11,7 +11,8 @@
 <script src="js/ritual-v11.js" defer></script>
 <script src="js/rave-api.js" defer></script>
 <link rel="stylesheet" href="css/recipient-v13.css">
-<script src="js/post-v14.js" defer></script>
+<link rel="stylesheet" href="css/guest-v15.css">
+<script src="js/post-v15.js" defer></script>
 </head>
 <body>
 <main class="post">
@@ -23,8 +24,8 @@
 <div class="paper">
 
 <div class="address"><label for="recipient">Кому:</label><div class="recipient-picker"><input id="recipient" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="recipient-options" autocomplete="off" placeholder="Выбрать получателя" required disabled><button id="recipient-toggle" type="button" aria-label="Показать получателей" tabindex="-1" disabled><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div id="recipient-options" role="listbox" aria-label="Получатели" hidden></div></div></div>
-<textarea id="message" aria-label="Послание" required maxlength="500" rows="4" placeholder="Здесь может быть что-то важное..."></textarea>
-<div class="signature-row"><input id="signature" aria-label="Подпись (необязательно)" maxlength="60" placeholder="Подпись (необязательно)"><span id="count" class="count">0 / 500</span></div>
+<textarea id="message" disabled aria-label="Послание" required maxlength="500" rows="4" placeholder="Здесь может быть что-то важное..."></textarea>
+<div class="signature-row"><input id="signature" disabled aria-label="Подпись (необязательно)" maxlength="60" placeholder="Подпись (необязательно)"><span id="count" class="count">0 / 500</span></div>
 </div>
 <div class="magic">
 <div class="carousel" role="group" aria-label="Выбор формы записки">
@@ -38,7 +39,8 @@
 <button id="next" class="arrow" type="button" aria-label="Следующая фигурка">›</button>
 </div>
 <div id="dots" class="dots" aria-label="Фигурки"></div>
-<button class="cast" type="submit" aria-label="Отправить записку"><i class="fa-solid fa-wand-sparkles" aria-hidden="true"></i><span>Отправить записку</span></button>
+<button class="cast" type="submit" disabled aria-label="Отправить записку"><i class="fa-solid fa-wand-sparkles" aria-hidden="true"></i><span>Отправить записку</span></button>
+<p id="guest-hint" class="guest-hint" hidden><a href="https://rave.dhog.org/ucp.php?mode=login&amp;redirect=index.php" target="_top">Назовите Ворону свое имя</a>, чтобы отправить записку.</p>
 </div>
 
 </form><p id="send-error" role="status" hidden></p>

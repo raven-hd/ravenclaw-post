@@ -1,0 +1,7 @@
+#guest-hint{margin:0;max-width:100%;font:400 10px/1.5 system-ui,sans-serif;color:#a99b88;text-align:center;overflow-wrap:normal}
+#guest-hint a{color:inherit;font:inherit;text-decoration:none;border-bottom:1px dotted currentColor}
+#guest-hint a:hover,#guest-hint a:focus-visible{color:#c3b39e}
+.rave-guest .cast:disabled{color:#827867;border-color:#b18c5a44;background:transparent;cursor:default}
+.rave-guest .paper :disabled{opacity:1;-webkit-text-fill-color:#80694d;cursor:default}
+.rave-guest .paper :disabled::placeholder{color:#80694d;opacity:1}
+.embed.rave-guest .magic{gap:6px}
